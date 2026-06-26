@@ -32,7 +32,7 @@
                     placeholder="例: 5000"
                 >
                 @error('total_amount')
-                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                    <p class="error-message mt-1 text-sm text-red-600">{{ $message }}</p>
                 @enderror
             </div>
 
@@ -51,22 +51,32 @@
                     placeholder="例: 4"
                 >
                 @error('people_count')
-                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                    <p class="error-message mt-1 text-sm text-red-600">{{ $message }}</p>
                 @enderror
             </div>
 
-            {{-- 送信ボタン --}}
-            <button
-                type="submit"
-                class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-md transition"
-            >
-                計算する
-            </button>
+            {{-- ボタン --}}
+            <div class="flex gap-3">
+                <button
+                    type="button"
+                    id="clear-btn"
+                    onclick="clearForm()"
+                    class="flex-1 bg-gray-200 hover:bg-gray-300 text-gray-700 font-semibold py-2 px-4 rounded-md transition"
+                >
+                    クリア
+                </button>
+                <button
+                    type="submit"
+                    class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-md transition"
+                >
+                    計算する
+                </button>
+            </div>
         </form>
 
         {{-- 結果エリア --}}
-        @isset($result)
-            <div class="bg-white shadow rounded-lg p-6">
+        @if ($result)
+            <div id="result-area" class="bg-white shadow rounded-lg p-6">
                 <h2 class="text-lg font-semibold text-gray-800 mb-3">計算結果</h2>
                 <p class="text-gray-900 text-base mb-2">
                     1人あたり {{ $result['amount_per_person'] }} 円
@@ -77,7 +87,7 @@
                     <p class="text-gray-600 text-sm">余りなし</p>
                 @endif
             </div>
-        @endisset
+        @endif
     </div>
 
 </body>

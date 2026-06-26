@@ -19,14 +19,16 @@ class WarikanController extends Controller
      */
     public function index(): View
     {
-        return view('warikan.index');
+        return view('warikan.index', [
+            'result' => session('result'),
+        ]);
     }
 
     /**
      * POST /
      * バリデーションを行い、計算結果をビューに返す
      */
-    public function calculate(Request $request): View|RedirectResponse
+    public function calculate(Request $request): RedirectResponse
     {
         $validated = $request->validate(
             [
@@ -35,11 +37,11 @@ class WarikanController extends Controller
             ],
             [
                 'total_amount.required' => '合計金額は1円以上の整数を入力してください',
-                'total_amount.integer'  => '合計金額は1円以上の整数を入力してください',
-                'total_amount.min'      => '合計金額は1円以上の整数を入力してください',
+                'total_amount.integer' => '合計金額は1円以上の整数を入力してください',
+                'total_amount.min' => '合計金額は1円以上の整数を入力してください',
                 'people_count.required' => '人数は1人以上の整数を入力してください',
-                'people_count.integer'  => '人数は1人以上の整数を入力してください',
-                'people_count.min'      => '人数は1人以上の整数を入力してください',
+                'people_count.integer' => '人数は1人以上の整数を入力してください',
+                'people_count.min' => '人数は1人以上の整数を入力してください',
             ]
         );
 
@@ -48,6 +50,8 @@ class WarikanController extends Controller
             (int) $validated['people_count']
         );
 
-        return view('warikan.index', compact('result'));
+        return redirect('/')
+            ->withInput()
+            ->with('result', $result);
     }
 }
